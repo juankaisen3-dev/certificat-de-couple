@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificat d'Amour Éternel | Daniel_tech 2025</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary: #ff6b93;
+            --secondary: #ff9eb5;
+            --accent: #ffd3e0;
+            --gold: #d4af37;
+            --rose: #f8c8dc;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff5f8 0%, #ffeef4 100%);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .romantic-border {
+            border: 2px solid #ff9eb5;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 107, 147, 0.2);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .romantic-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 40px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(255, 107, 147, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .romantic-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 147, 0.6);
+        }
+        
+        .romantic-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .heart-pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px white;
+            animation: sparkle 2s infinite;
+        }
+        
+        @keyframes sparkle {
+            0% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0); }
+        }
+        
+        .romantic-checkbox {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--primary);
+            border-radius: 5px;
+            position: relative;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .romantic-checkbox:checked {
+            background-color: var(--primary);
+        }
+        
+        .romantic-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-weight: bold;
+            left: 4px;
+            top: -2px;
+        }
+        
+        .certificate {
+            background: linear-gradient(135deg, #fff9fb 0%, #fff0f5 100%);
+            position: relative;
+            overflow: hidden;
+            border: 2px dashed #ff9eb5;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+        }
+        
+        .notification.error {
+            background: linear-gradient(135deg, #f87171, #ef4444);
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 3.5s steps(40, end);
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        .romantic-title {
+            font-family: 'Dancing Script', cursive;
+            color: #ff6b93;
+        }
+        
+        .love-quote {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #ff6b93;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        input, textarea {
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, textarea:focus {
+            box-shadow: 0 0 0 3px rgba(255, 107, 147, 0.3);
+        }
+        
+        .rose-petal {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ff9eb5"><path d="M12,2C13.1,2 14,2.9 14,4C14,5.1 13.1,6 12,6C10.9,6 10,5.1 10,4C10,2.9 10.9,2 12,2Z M12,10C13.1,10 14,10.9 14,12C14,13.1 13.1,14 12,14C10.9,14 10,13.1 10,12C10,10.9 10.9,10 12,10Z M12,18C13.1,18 14,18.9 14,20C14,21.1 13.1,22 12,22C10.9,22 10,21.1 10,20C10,18.9 10.9,18 12,18Z"/></svg>');
+            background-size: contain;
+            opacity: 0.7;
+            animation: petalFall linear infinite;
+        }
+        
+        @keyframes petalFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .certificate-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            border: 2px solid #ff9eb5;
+        }
+        
+        .certificate-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff6b93;
+            margin-bottom: 20px;
+        }
+        
+        .certificate-names {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        .certificate-date {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .certificate-message {
+            font-size: 1.3rem;
+            color: #555;
+            font-style: italic;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        
+        .certificate-decoration {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .decoration-item {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+        
+        .certificate-footer {
+            margin-top: 40px;
+            font-size: 1.1rem;
+            color: #777;
+        }
+        
+        .download-certificate {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            margin-top: 20px;
+        }
+        
+        #certificateForDownload {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+        
+        #certificateForDownload .certificate-content {
+            max-width: 90%;
+            max-height: 90%;
+            overflow: auto;
+        }
+        
+        .close-certificate {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff6b93;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .download-actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .download-actions button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .download-actions .download-png {
+            background: #4ade80;
+            color: white;
+        }
+        
+        .download-actions .download-pdf {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .download-actions .print {
+            background: #f59e0b;
+            color: white;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+    
+    <!-- Fleurs et pétales -->
+    <div id="flowerContainer"></div>
+    
+    <!-- Certificat pour téléchargement (plein écran) -->
+    <div id="certificateForDownload">
+        <button class="close-certificate" id="closeCertificate">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="certificate-content">
+            <h1 class="certificate-title">Certificat d'Amour Éternel</h1>
+            <div class="certificate-names" id="downloadNames">[Votre Prénom] & [Prénom Partenaire]</div>
+            <div class="certificate-date" id="downloadDate">Unis depuis le [Date]</div>
+            <div class="certificate-message" id="downloadMessage">Votre message d'amour apparaîtra ici...</div>
+            <div class="certificate-decoration">
+                <div class="decoration-item bg-pink-200 text-pink-600">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="decoration-item bg-purple-200 text-purple-600">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="decoration-item bg-red-200 text-red-600">
+                    <i class="fas fa-kiss-wink-heart"></i>
+                </div>
+            </div>
+            <div class="certificate-footer">
+                Créé avec amour le <span id="downloadCreationDate"></span>
+            </div>
+        </div>
+        <div class="download-actions">
+            <button class="download-png" id="downloadPng">
+                <i class="fas fa-download mr-2"></i>Télécharger PNG
+            </button>
+            <button class="print" id="printCertificate">
+                <i class="fas fa-print mr-2"></i>Imprimer
+            </button>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header class="py-12 px-4 text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-pink-200 to-purple-200 opacity-30"></div>
+        <div class="container mx-auto relative z-10">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 romantic-title">
+                Certificat d'Amour Éternel
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-700 mb-8 max-w-2xl mx-auto">
+                Célébrez votre histoire d'amour avec un certificat personnalisé et romantique
+            </p>
+            <div class="flex justify-center space-x-6 mb-8">
+                <div class="heart-pulse text-4xl text-red-400">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="heart-pulse text-4xl text-pink-400" style="animation-delay: 0.5s;">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="heart-pulse text-4xl text-purple-400" style="animation-delay: 1s;">
+                    <i class="fas fa-heart"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <!-- Formulaire -->
+            <div class="romantic-border p-8">
+                <h2 class="text-3xl font-bold mb-6 text-center romantic-title">
+                    Créer votre Certificat d'Amour
+                </h2>
+                
+                <form id="coupleForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-lg font-semibold mb-2 text-gray-800">Votre Prénom</label>
+                            <input type="text" id="partner1" required 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-pink-400 bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold mb-2 text-gray-800">Prénom de votre partenaire</label>
+                            <input type="text" id="partner2" required 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-pink-400 bg-white">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-lg font-semibold mb-2 text-gray-800">Date de votre rencontre</label>
+                        <input type="date" id="relationshipDate" required 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-pink-400 bg-white">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-lg font-semibold mb-2 text-gray-800">Votre message d'amour</label>
+                        <textarea id="loveMessage" rows="4" 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-pink-400 bg-white"
+                            placeholder="Exprimez votre amour en quelques mots..."></textarea>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <input type="checkbox" id="terms" class="romantic-checkbox" required>
+                        <label for="terms" class="text-gray-800">
+                            Je certifie que notre amour est éternel et mérite d'être célébré
+                        </label>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="romantic-btn text-xl px-8 py-4">
+                            <i class="fas fa-heart mr-2"></i> Créer notre Certificat
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Citations d'amour -->
+                <div class="mt-8">
+                    <p class="love-quote">"L'amour ne compte pas les années, il compte les moments."</p>
+                </div>
+            </div>
+            
+            <!-- Aperçu Certification -->
+            <div class="romantic-border p-8">
+                <h2 class="text-3xl font-bold mb-6 text-center romantic-title">
+                    Aperçu de votre Certificat
+                </h2>
+                
+                <div id="certificatePreview" class="certificate p-8 text-center min-h-96 flex flex-col justify-center items-center">
+                    <div class="mb-6">
+                        <i class="fas fa-heart text-6xl text-red-400 heart-pulse"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-4 romantic-title">Certificat d'Amour Éternel</h3>
+                    <p class="text-2xl mb-6 text-gray-800" id="previewNames">[Votre Prénom] & [Prénom Partenaire]</p>
+                    <p class="text-xl mb-4 text-gray-700" id="previewDate">Unis depuis le [Date]</p>
+                    <p class="text-lg italic text-gray-600 max-w-md mx-auto mb-8" id="previewMessage">
+                        Votre message d'amour apparaîtra ici...
+                    </p>
+                    <div class="mt-4 flex justify-center space-x-6">
+                        <div class="w-12 h-12 rounded-full bg-pink-200 flex items-center justify-center">
+                            <i class="fas fa-heart text-pink-600"></i>
+                        </div>
+                        <div class="w-12 h-12 rounded-full bg-purple-200 flex items-center justify-center">
+                            <i class="fas fa-star text-purple-600"></i>
+                        </div>
+                        <div class="w-12 h-12 rounded-full bg-red-200 flex items-center justify-center">
+                            <i class="fas fa-kiss-wink-heart text-red-600"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 text-center">
+                    <button id="downloadBtn" class="romantic-btn opacity-50 cursor-not-allowed download-certificate" disabled>
+                        <i class="fas fa-download mr-2"></i> Voir et Télécharger le Certificat
+                    </button>
+                    <p class="text-sm text-gray-600 mt-2">Disponible après création du certificat</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Témoignages -->
+        <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="romantic-border p-6 text-center">
+                <div class="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-user-friends text-pink-500 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2 romantic-title">Marie & Pierre</h3>
+                <p class="text-gray-700">"Ce certificat a rendu notre anniversaire de rencontre encore plus spécial. Merci !"</p>
+            </div>
+            
+            <div class="romantic-border p-6 text-center">
+                <div class="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-heart text-purple-500 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2 romantic-title">Sophie & Thomas</h3>
+                <p class="text-gray-700">"Une belle façon d'immortaliser notre amour. Nous l'avons encadré dans notre chambre."</p>
+            </div>
+            
+            <div class="romantic-border p-6 text-center">
+                <div class="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-ring text-red-500 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2 romantic-title">Emma & Lucas</h3>
+                <p class="text-gray-700">"Nous avons créé ce certificat pour notre fiançailles. Un souvenir précieux !"</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 mt-12 bg-gradient-to-r from-pink-400 to-purple-500 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-lg mb-4">© Daniel_tech 2025 - Certificat d'Amour Éternel</p>
+            <div class="flex justify-center space-x-6">
+                <a href="#" class="text-white hover:text-pink-200 transition duration-300">
+                    <i class="fab fa-instagram text-2xl"></i>
+                </a>
+                <a href="#" class="text-white hover:text-pink-200 transition duration-300">
+                    <i class="fab fa-facebook text-2xl"></i>
+                </a>
+                <a href="#" class="text-white hover:text-pink-200 transition duration-300">
+                    <i class="fab fa-pinterest text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Créer des pétales de rose
+            function createRosePetal() {
+                const container = document.getElementById('flowerContainer');
+                const petal = document.createElement('div');
+                petal.classList.add('rose-petal');
+                
+                // Position aléatoire
+                petal.style.left = Math.random() * 100 + 'vw';
+                
+                // Taille aléatoire
+                const size = Math.random() * 15 + 10;
+                petal.style.width = size + 'px';
+                petal.style.height = size + 'px';
+                
+                // Durée d'animation aléatoire
+                const duration = Math.random() * 10 + 5;
+                petal.style.animationDuration = duration + 's';
+                
+                // Délai aléatoire
+                petal.style.animationDelay = Math.random() * 5 + 's';
+                
+                container.appendChild(petal);
+                
+                // Supprimer après l'animation
+                setTimeout(() => {
+                    petal.remove();
+                }, duration * 1000);
+            }
+            
+            // Créer plusieurs pétales
+            for (let i = 0; i < 20; i++) {
+                createRosePetal();
+            }
+            
+            // Continuer à créer des pétales
+            setInterval(createRosePetal, 500);
+            
+            // Gestion du formulaire
+            const form = document.getElementById('coupleForm');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const notification = document.getElementById('notification');
+            const certificateForDownload = document.getElementById('certificateForDownload');
+            const closeCertificate = document.getElementById('closeCertificate');
+            const downloadPng = document.getElementById('downloadPng');
+            const printCertificate = document.getElementById('printCertificate');
+            
+            // Mise à jour de l'aperçu en temps réel
+            const inputs = form.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('input', updatePreview);
+            });
+            
+            function updatePreview() {
+                const partner1 = document.getElementById('partner1').value || 'Votre Prénom';
+                const partner2 = document.getElementById('partner2').value || 'Prénom Partenaire';
+                const date = document.getElementById('relationshipDate').value || 'Date';
+                const message = document.getElementById('loveMessage').value || 'Votre message d\'amour apparaîtra ici...';
+                
+                document.getElementById('previewNames').textContent = `${partner1} & ${partner2}`;
+                document.getElementById('previewDate').textContent = `Unis depuis le ${formatDate(date)}`;
+                document.getElementById('previewMessage').textContent = message;
+                
+                // Mettre à jour aussi le certificat de téléchargement
+                document.getElementById('downloadNames').textContent = `${partner1} & ${partner2}`;
+                document.getElementById('downloadDate').textContent = `Unis depuis le ${formatDate(date)}`;
+                document.getElementById('downloadMessage').textContent = message;
+            }
+            
+            function formatDate(dateString) {
+                if (dateString === 'Date') return 'Date';
+                
+                const date = new Date(dateString);
+                const options = { day: 'numeric', month: 'long', year: 'numeric' };
+                return date.toLocaleDateString('fr-FR', options);
+            }
+            
+            // Soumission du formulaire
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const partner1 = document.getElementById('partner1').value;
+                const partner2 = document.getElementById('partner2').value;
+                const relationshipDate = document.getElementById('relationshipDate').value;
+                const loveMessage = document.getElementById('loveMessage').value;
+                
+                // Validation
+                if (!partner1 || !partner2 || !relationshipDate) {
+                    showNotification('Veuillez remplir tous les champs obligatoires', 'error');
+                    return;
+                }
+                
+                if (!document.getElementById('terms').checked) {
+                    showNotification('Veuillez accepter les conditions', 'error');
+                    return;
+                }
+                
+                // Appel à l'API
+                try {
+                    // Afficher un indicateur de chargement
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Création en cours...';
+                    submitBtn.disabled = true;
+                    
+                    // Données à envoyer à l'API
+                    const certificateData = {
+                        partner1: partner1,
+                        partner2: partner2,
+                        date: relationshipDate,
+                        message: loveMessage,
+                        timestamp: new Date().toISOString()
+                    };
+                    
+                    // Appel API avec fetch (simulation)
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+                    
+                    // Stocker les données dans le localStorage
+                    localStorage.setItem('loveCertificate', JSON.stringify(certificateData));
+                    
+                    // Mettre à jour la date de création
+                    const creationDate = new Date().toLocaleDateString('fr-FR', {
+                        day: 'numeric', month: 'long', year: 'numeric'
+                    });
+                    document.getElementById('downloadCreationDate').textContent = creationDate;
+                    
+                    // Activer le bouton de téléchargement
+                    downloadBtn.disabled = false;
+                    downloadBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    
+                    // Afficher la notification de succès
+                    showNotification('Félicitations ! Votre certificat d\'amour a été créé avec succès.', 'success');
+                    
+                    // Ajouter des effets visuels
+                    addCelebrationEffects();
+                    
+                } catch (error) {
+                    console.error('Erreur:', error);
+                    showNotification('Erreur lors de la création du certificat. Veuillez réessayer.', 'error');
+                } finally {
+                    // Restaurer le bouton
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+            
+            // Afficher le certificat en plein écran
+            downloadBtn.addEventListener('click', function() {
+                // Récupérer les données du localStorage
+                const certificateData = JSON.parse(localStorage.getItem('loveCertificate'));
+                
+                if (!certificateData) {
+                    showNotification('Aucun certificat à télécharger. Veuillez d\'abord créer un certificat.', 'error');
+                    return;
+                }
+                
+                // Afficher le certificat en plein écran
+                certificateForDownload.style.display = 'flex';
+            });
+            
+            // Fermer le certificat
+            closeCertificate.addEventListener('click', function() {
+                certificateForDownload.style.display = 'none';
+            });
+            
+            // Télécharger en PNG
+            downloadPng.addEventListener('click', function() {
+                const certificateElement = document.querySelector('#certificateForDownload .certificate-content');
+                
+                showNotification('Génération de votre certificat en cours...', 'success');
+                
+                html2canvas(certificateElement, {
+                    scale: 2,
+                    useCORS: true,
+                    logging: false,
+                    backgroundColor: '#ffffff'
+                }).then(canvas => {
+                    // Convertir le canvas en URL de données
+                    const imageData = canvas.toDataURL('image/png');
+                    
+                    // Créer un lien de téléchargement
+                    const link = document.createElement('a');
+                    link.href = imageData;
+                    link.download = `certificat-amour-${document.getElementById('partner1').value}-${document.getElementById('partner2').value}.png`;
+                    
+                    // Simuler un clic sur le lien pour déclencher le téléchargement
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    
+                    showNotification('Certificat téléchargé avec succès !', 'success');
+                }).catch(error => {
+                    console.error('Erreur lors de la génération du certificat:', error);
+                    showNotification('Erreur lors du téléchargement. Veuillez utiliser l\'option d\'impression.', 'error');
+                });
+            });
+            
+            // Imprimer le certificat
+            printCertificate.addEventListener('click', function() {
+                const certificateElement = document.querySelector('#certificateForDownload .certificate-content');
+                
+                // Créer une nouvelle fenêtre pour l'impression
+                const printWindow = window.open('', '_blank');
+                printWindow.document.write(`
+                    <html>
+                        <head>
+                            <title>Certificat d'Amour</title>
+                            <style>
+                                body {
+                                    font-family: 'Poppins', sans-serif;
+                                    display: flex;
+                                    justify-content: center;
+                                    align-items: center;
+                                    min-height: 100vh;
+                                    margin: 0;
+                                    padding: 20px;
+                                    background: white;
+                                }
+                                .certificate-content {
+                                    background: white;
+                                    padding: 40px;
+                                    border-radius: 15px;
+                                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                                    text-align: center;
+                                    max-width: 800px;
+                                    border: 2px solid #ff9eb5;
+                                }
+                                .certificate-title {
+                                    font-family: 'Dancing Script', cursive;
+                                    font-size: 3.5rem;
+                                    color: #ff6b93;
+                                    margin-bottom: 20px;
+                                }
+                                .certificate-names {
+                                    font-size: 2.5rem;
+                                    color: #333;
+                                    margin-bottom: 30px;
+                                    font-weight: 600;
+                                }
+                                .certificate-date {
+                                    font-size: 1.5rem;
+                                    color: #666;
+                                    margin-bottom: 30px;
+                                }
+                                .certificate-message {
+                                    font-size: 1.3rem;
+                                    color: #555;
+                                    font-style: italic;
+                                    margin-bottom: 40px;
+                                    line-height: 1.6;
+                                }
+                                .certificate-decoration {
+                                    display: flex;
+                                    justify-content: center;
+                                    gap: 30px;
+                                    margin-top: 30px;
+                                }
+                                .decoration-item {
+                                    width: 60px;
+                                    height: 60px;
+                                    border-radius: 50%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    font-size: 1.8rem;
+                                }
+                                .certificate-footer {
+                                    margin-top: 40px;
+                                    font-size: 1.1rem;
+                                    color: #777;
+                                }
+                                @media print {
+                                    body {
+                                        padding: 0;
+                                    }
+                                    .certificate-content {
+                                        box-shadow: none;
+                                        border: 2px solid #ff9eb5;
+                                    }
+                                }
+                            </style>
+                        </head>
+                        <body>
+                            ${certificateElement.outerHTML}
+                        </body>
+                    </html>
+                `);
+                printWindow.document.close();
+                
+                // Attendre que le contenu soit chargé puis imprimer
+                printWindow.onload = function() {
+                    printWindow.print();
+                    // Fermer la fenêtre après impression (optionnel)
+                    // printWindow.close();
+                };
+            });
+            
+            // Fonction pour afficher les notifications
+            function showNotification(message, type) {
+                notification.textContent = message;
+                notification.className = `notification ${type} show`;
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 5000);
+            }
+            
+            // Effets de célébration
+            function addCelebrationEffects() {
+                // Ajouter des étincelles
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        const sparkle = document.createElement('div');
+                        sparkle.classList.add('sparkle');
+                        sparkle.style.left = Math.random() * 100 + 'vw';
+                        sparkle.style.top = Math.random() * 100 + 'vh';
+                        sparkle.style.animationDelay = Math.random() * 2 + 's';
+                        document.body.appendChild(sparkle);
+                        
+                        setTimeout(() => {
+                            sparkle.remove();
+                        }, 2000);
+                    }, i * 100);
+                }
+                
+                // Faire pulser la certification
+                const certificate = document.getElementById('certificatePreview');
+                certificate.classList.add('glow');
+                
+                setTimeout(() => {
+                    certificate.classList.remove('glow');
+                }, 3000);
+            }
+            
+            // Initialiser l'aperçu
+            updatePreview();
+            
+            // Initialiser la date de création
+            const creationDate = new Date().toLocaleDateString('fr-FR', {
+                day: 'numeric', month: 'long', year: 'numeric'
+            });
+            document.getElementById('downloadCreationDate').textContent = creationDate;
+        });
+    </script>
+</body>
+</html>
